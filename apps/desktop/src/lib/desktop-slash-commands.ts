@@ -113,7 +113,7 @@ const DESKTOP_COMMAND_SPECS: readonly DesktopCommandSpec[] = [
   },
 
   // Overlay pickers
-  { name: '/model', description: 'Switch the model for this session', surface: picker('model'), hidden: true },
+  { name: '/model', description: 'Switch the model for this session', surface: picker('model'), args: true, hidden: true },
   {
     name: '/resume',
     description: 'Resume a saved session',
@@ -142,6 +142,12 @@ const DESKTOP_COMMAND_SPECS: readonly DesktopCommandSpec[] = [
   { name: '/usage', description: 'Show token usage for this session', surface: exec() },
   { name: '/version', description: 'Show Hermes Agent version', surface: exec() },
 
+  // Commands that execute on backend but are hidden from suggestions (Issue #51754)
+  { name: '/fast', description: 'Toggle fast mode for this session', surface: exec(), args: true, hidden: true },
+  { name: '/reasoning', description: 'Set the reasoning level for this session', surface: exec(), args: true, hidden: true },
+  { name: '/skills', description: 'Manage skills for this session', surface: exec(), args: true, hidden: true },
+  { name: '/voice', description: 'Toggle voice mode for this session', surface: exec(), args: true, hidden: true },
+
   // No desktop surface, but carry an alias (underscore spelling variants).
   { name: '/reload-mcp', aliases: ['/reload_mcp'], surface: unavailable('advanced') },
   { name: '/reload-skills', aliases: ['/reload_skills'], surface: unavailable('advanced') }
@@ -157,8 +163,8 @@ const NO_DESKTOP_SURFACE: Record<DesktopUnavailableReason, readonly string[]> = 
     '/sb', '/set-home', '/sethome', '/snap', '/snapshot', '/statusbar', '/toolsets', '/update', '/verbose'
   ],
   messaging: ['/approve', '/deny'],
-  settings: ['/skills', '/pets'],
-  advanced: ['/curator', '/fast', '/insights', '/kanban', '/reasoning', '/voice']
+  settings: ['/pets'],
+  advanced: ['/curator', '/insights', '/kanban']
 }
 
 const ALL_SPECS: readonly DesktopCommandSpec[] = [
